@@ -1,6 +1,6 @@
 function HobbyList({ hobbies }) {
   return (
-    <>
+    <section className="hobby-list">
       <h2>Sở thích</h2>
 
       {hobbies.map((hobby, index) => (
@@ -8,7 +8,7 @@ function HobbyList({ hobbies }) {
           {hobby}
         </div>
       ))}
-    </>
+    </section>
   );
 }
 

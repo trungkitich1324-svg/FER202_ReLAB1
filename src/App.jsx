@@ -26,25 +26,24 @@ function App() {
   return (
     <div className={darkMode ? "app dark" : "app"}>
       <div className="card">
+        <div className="card-top">
+          <div className="status-panel">
+            <Status online={online} setOnline={setOnline} />
+          </div>
 
-        <Status
-          online={online}
-          setOnline={setOnline}
-        />
+          <button className="mode-btn" onClick={() => setDarkMode(!darkMode)}>
+            {darkMode ? "Light Mode" : "Dark Mode"}
+          </button>
+        </div>
 
-        <ProfileCard student={student} />
+        <div className="card-main">
+          <ProfileCard student={student} />
 
-        <HobbyList hobbies={student.hobbies} />
-
-        <button onClick={() => setDarkMode(!darkMode)}>
-          {darkMode ? "Light Mode" : "Dark Mode"}
-        </button>
-
-        <LikeSection
-          likes={likes}
-          setLikes={setLikes}
-        />
-
+          <div className="card-side">
+            <HobbyList hobbies={student.hobbies} />
+            <LikeSection likes={likes} setLikes={setLikes} />
+          </div>
+        </div>
       </div>
     </div>
   );
